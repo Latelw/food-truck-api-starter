@@ -34,4 +34,8 @@ public class ReviewService {
         review.setReviewId(0);
         return reviewRepository.save(review);
     }
+
+    public void delete(int id) {
+        reviewRepository.deleteById(id);
+    }
 }

@@ -31,7 +31,6 @@ public class MenuItemService {
     }
 
     public MenuItem update(int id, MenuItem menuItem) {
-    // Returns null when there is no truck with this id
         MenuItem existing = menuItemRepository.findById(id).orElse(null);
         if (existing == null) {
             return null;

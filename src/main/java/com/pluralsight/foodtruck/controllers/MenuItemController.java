@@ -17,6 +17,9 @@ import java.util.List;
 // add the annotation to make this controller the endpoint for the url
 //     http://localhost:8080/menu-items
 // add the annotation to allow requests from another origin
+@RestController
+@RequestMapping("/menu-items")
+@CrossOrigin
 public class MenuItemController {
     // a menu item controller depends on the service layer
     private final MenuItemService menuItemService;
@@ -46,10 +49,10 @@ public class MenuItemController {
 
     // add the annotation for a POST action
     //     POST http://localhost:8080/menu-items     body: a menu item
-    @PostMapping("/{id}/menu-items")
+    @PostMapping
     public ResponseEntity<MenuItem> create(@RequestBody MenuItem menuItem) {
         MenuItem saved = menuItemService.create(menuItem);
-        return ResponseEntity.ok(saved);
+        return ResponseEntity.status(201).body(saved);
     }
 
     // add the annotation for a PUT action; the url includes the id
